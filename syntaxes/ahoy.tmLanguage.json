@@ -20,6 +20,12 @@
     "comments": {
       "patterns": [
         {
+          "name": "comment.block.ahoy",
+          "begin": "/\\?",
+          "end": "\\?/",
+          "patterns": []
+        },
+        {
           "name": "comment.line.question.ahoy",
           "match": "\\?(?!\\?).*$"
         }
@@ -162,7 +168,7 @@
       "patterns": [
         {
           "name": "keyword.operator.word.ahoy",
-          "match": "\\b(and|or|not|is|bor|bxor|band|shl|shr|bnot)\\b"
+          "match": "\\b(and|or|not|is)\\b"
         },
         {
           "name": "keyword.operator.ternary.ahoy",
@@ -182,7 +188,11 @@
         },
         {
           "name": "keyword.operator.logical.ahoy",
-          "match": "(&&|\\|\\||!)"
+          "match": "(&&|\\|\\|)"
+        },
+        {
+          "name": "keyword.operator.bitwise.ahoy",
+          "match": "(<<|>>|&|\\||~|!)"
         },
         {
           "name": "keyword.operator.constant.ahoy",
