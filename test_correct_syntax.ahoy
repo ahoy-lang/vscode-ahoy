@@ -26,20 +26,20 @@ product: multiply|x, y|
 
 ? ==================== CONDITIONALS ====================
 if sum > product then
-    print|"Sum is greater"|
+    print("Sum is greater")
 elif product > sum then
-    print|"Product is greater"|
+    print("Product is greater")
 else
-    print|"They are equal"|
+    print("They are equal")
 
 ? ==================== LOOPS ====================
 loop:0 to 10 do
-    print|"Iteration"|
+    print("Iteration")
 
 ? ==================== ARRAYS ====================
 numbers: [1, 2, 3, 4, 5]
 loop num in numbers do
-    print|"Number: %v", num|
+    print("Number: %v", num)
 
 ? ==================== HOVER TEST ====================
 ? Hover over 'add', 'multiply', 'greet' to see function signatures

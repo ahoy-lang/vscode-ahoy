@@ -53,7 +53,7 @@
         },
         {
           "name": "storage.type.ahoy",
-          "match": "\\b(func|enum|struct|type|alias|union)\\b"
+          "match": "\\b(func|enum|struct|sum|type|alias)\\b"
         }
       ]
     },
@@ -61,25 +61,35 @@
       "patterns": [
         {
           "name": "meta.function.ahoy",
-          "begin": "\\b([a-z_][a-zA-Z0-9_]*)\\s*(::)\\s*(\\|)",
+          "begin": "(@)?\\s*\\b([a-z_][a-zA-Z0-9_.]*)\\s*(::)?\\s*(\\|)",
           "beginCaptures": {
-            "1": { "name": "entity.name.function.ahoy" },
-            "2": { "name": "keyword.operator.function.ahoy" },
-            "3": { "name": "punctuation.definition.parameters.begin.ahoy" }
+            "1": { "name": "keyword.operator.function.ahoy" },
+            "2": { "name": "entity.name.function.ahoy" },
+            "3": { "name": "keyword.operator.function.ahoy" },
+            "4": { "name": "punctuation.definition.parameters.begin.ahoy" }
           },
-          "end": "(\\|)\\s*([a-z_][a-zA-Z0-9_]*)?\\s*(:)",
+          "end": "(\\|)\\s*([a-z_][a-zA-Z0-9_,]*)?\\s*(do|(:))",
           "endCaptures": {
             "1": { "name": "punctuation.definition.parameters.end.ahoy" },
             "2": { "name": "storage.type.ahoy" },
-            "3": { "name": "punctuation.separator.ahoy" }
+            "3": { "name": "keyword.control.ahoy" },
+            "4": { "name": "punctuation.separator.ahoy" }
           },
           "patterns": [
             { "include": "#function-parameters" }
           ]
         },
         {
+          "name": "meta.lambda.ahoy",
+          "match": "(\\(([^()]*)\\)|\\b[a-z_][a-zA-Z0-9_]*)\\s*(do\\b|:)",
+          "captures": {
+            "1": { "name": "variable.parameter.ahoy" },
+            "3": { "name": "keyword.control.ahoy" }
+          }
+        },
+        {
           "name": "meta.function-call.ahoy",
-          "match": "\\b([a-z_][a-zA-Z0-9_]*)\\s*(\\|)",
+          "match": "\\b([a-z_][a-zA-Z0-9_]*)\\s*(\\()",
           "captures": {
             "1": { "name": "entity.name.function.call.ahoy" },
             "2": { "name": "punctuation.definition.arguments.begin.ahoy" }

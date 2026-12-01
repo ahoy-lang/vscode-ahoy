@@ -10,7 +10,7 @@ loop i:0 till i > 10 do
     if i is 3 then
         next
     
-    print|i|
+    print(i)
 
 ? Test ternary operator
 result: i > 5 ?? "big" : "small"

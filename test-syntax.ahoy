@@ -8,9 +8,9 @@ MAX_SIZE :: 100
 DEBUG :: true
 
 loop i:0 to 5 do
-	print|f"Final Count {i}\n"|
+	print(f"Final Count {i}\n")
 	loop i do
-	 	print|f"Final Count {i}\n"|
+		print(f"Final Count {i}\n")
 		halt
 	$
 $
@@ -55,7 +55,7 @@ add :: |a:int,j:int, b:int=10,ck:int=39| int:
 myint : add|10,10,10,29|
 
 greet :: |name:string| int:
-  return print|f"Hello, {name}"|
+  return print(f"Hello, {name}")
 $
 
 multiply :: |x:float, y:float| float:
@@ -65,36 +65,36 @@ $
 
 ? Control Flow
 if score > 90 then
-	print|"Excellent!"|
-elif score > 80 then print|"Great!"|
-else print|"Keep trying!"|
+	print("Excellent!")
+elif score > 80 then print("Great!")
+else print("Keep trying!")
 $
 
 ? Switch Statement
 
 switch count on
-  1: print|"One"|
-  2: print|"Two"|
-  3: print|"Three"|
+  1: print("One")
+  2: print("Two")
+  3: print("Three")
 	_:""
 $
 
 ? Loops
 loop from 0 to 10 do
-  print|"Iteration"|
+  print("Iteration")
   if i is 10 then halt
 $
 
 loop count until count < 10 do
     count: count + 1
-    print|f"count {count}"|
+    print(f"count {count}")
 $
 
 
 loop item in items do
-	print|"ljdsalkfjlkjdasf"|
-	ahoy|"Processing item: %d", item|
-  print|"Item: %d", item|
+	print("ljdsalkfjlkjdasf")
+	ahoy("Processing item: %d", item)
+  print("Item: %d", item)
 $
 
 ? Operators
@@ -112,12 +112,12 @@ test: c < 30
 ? Function Calls
 result1: add|10, 20|
 result2: multiply|3.14, 2.0|
-message: print|"World"|
+message: print("World")
 
 ? Print Statement
-ahoy|"Result: %d", result1|
-ahoy|"Message: %s", message|
-ahoy|f"Debug: %d, %f, %s", count, score, name|
+ahoy("Result: %d", result1)
+ahoy("Message: %s", message)
+ahoy(f"Debug: %d, %f, %s", count, score, name)
 print |f "time is {result1}"
 
 ? ============================================
