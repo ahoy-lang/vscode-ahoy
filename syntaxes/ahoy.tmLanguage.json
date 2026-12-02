@@ -54,6 +54,10 @@
           "match": "\\b(if|guard|then|else|elif|pass|anif|elseif|switch|on|loop|do|in|to|till|halt|next|return|when|import|program)\\b"
         },
         {
+          "name": "keyword.control.compile.ahoy",
+          "match": "#(when|elif|else)\b"
+        },
+        {
           "name": "keyword.other.ahoy",
           "match": "\\b(ahoy|print|printf)\\b"
         },

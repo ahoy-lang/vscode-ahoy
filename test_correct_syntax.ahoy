@@ -25,7 +25,7 @@ sum: add|x, y|
 product: multiply|x, y|
 
 ? ==================== CONDITIONALS ====================
-if sum > product then
+when sum > product then
     print("Sum is greater")
 elif product > sum then
     print("Product is greater")

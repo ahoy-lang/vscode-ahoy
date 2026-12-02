@@ -4,10 +4,10 @@ program test_app
 
 ? Test new keywords: halt, next, till, program
 loop i:0 till i > 10 do
-    if i is 5 then
+    when i is 5 then
         halt
     
-    if i is 3 then
+    when i is 3 then
         next
     
     print(i)

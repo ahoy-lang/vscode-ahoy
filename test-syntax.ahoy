@@ -64,7 +64,7 @@ $
 
 
 ? Control Flow
-if score > 90 then
+when score > 90 then
 	print("Excellent!")
 elif score > 80 then print("Great!")
 else print("Keep trying!")
@@ -82,7 +82,7 @@ $
 ? Loops
 loop from 0 to 10 do
   print("Iteration")
-  if i is 10 then halt
+  when i is 10 then halt
 $
 
 loop count until count < 10 do
