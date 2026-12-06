@@ -1,337 +1,209 @@
 # Ahoy Language Support for VS Code
 
-Complete language support for the Ahoy programming language, including syntax highlighting and Language Server Protocol (LSP) integration.
+Syntax highlighting, language configuration, and Language Server Protocol
+(LSP) support for the [Ahoy programming language](https://github.com/ahoy-lang/ahoy).
+
+The extension launches the standalone
+[`ahoy-lsp`](https://github.com/ahoy-lang/ahoy-lsp) server; diagnostics and
+editor features come from the compiler's own tokenizer, parser and checker.
 
 ## Features
 
-### ✅ Syntax Highlighting
-Full syntax highlighting for all Ahoy language features:
-- Keywords: `if`, `then`, `else`, `elif`, `guard`, `loop`, `do`, `return`, `struct`, `enum`, etc.
-- Functions and variables
-- Operators: `+`, `-`, `*`, `/`, `==`, `>`, `<`, etc.
-- Word logic: `is`, `and`, `or`, `not` (arithmetic/comparison word operators were removed)
-- Comments: `--` and `? comment style`
-- Strings and numbers
-- Tables and arrays
+### Syntax highlighting
 
-### ✅ Language Server (LSP)
-Intelligent code assistance powered by the Ahoy Language Server:
-- **Real-time Diagnostics**: Syntax error checking and linting as you type
-- **Go to Definition**: Jump to function and variable definitions (F12 or Ctrl+Click)
-- **Hover Information**: View type information and documentation on hover
-- **Autocompletion**: Context-aware code completion (Ctrl+Space)
-- **Document Symbols**: Navigate file structure with outline view (Ctrl+Shift+O)
-- **Code Actions**: Quick fixes and refactoring suggestions (Ctrl+.)
+- Current statement and declaration keywords, including `@` functions,
+  `struct`, `enum`, `sum`, `contract`, `distinct`, `alias`, `loop`, `switch`,
+  `guard`, `defer`, `unsafe`, `static`, `assert`, `halt`, `next`, and `ahoy`
+  task spawns
+- Compile-time `#if`/`#elif`/`#else` and runtime `if`/`elif`/`else`
+- `? line` comments and `/? ... ?/` block comments
+- Symbol arithmetic, bitwise and comparison operators, including `**`, `&`,
+  `|`, `^`, `~`, `<<`, `>>`, and `is`/`is not`
+- Types, function declarations/calls, methods, pipe calls (`print|"hi"|`),
+  constants, struct fields, arrays, dictionaries, and typed object literals
+- Bracket matching, folding, indentation and indentation-based injection
+  queries
 
-### 🔧 Language Configuration
-- Auto-closing brackets: `{}`, `[]`, `()`, `""`
-- Comment toggling with `--`
-- Smart bracket matching and indentation
+### Language server
+
+- Real-time syntax and semantic diagnostics, quick fixes, and bounded
+  publication
+- Go to definition/declaration, references, call hierarchy, and cross-file
+  type navigation
+- Hover, signature help, completion (functions, methods, fields, variables,
+  C headers, stdlib), and workspace symbols
+- Document/workspace outline, folding ranges, document highlights, and
+  selection ranges
+- Scope-aware rename, semantic tokens (full/range/delta), and inlay hints
+  for block-end labels
+- Whole-document formatting through `ahoy.FormatSource`
 
 ## Installation
 
 ### Prerequisites
 
-The Language Server requires the `ahoy-lsp` binary to be installed. See [LSP_SETUP.md](./LSP_SETUP.md) for detailed installation instructions.
+Install `ahoy-lsp` and make sure it is on `PATH` (or in
+`~/.local/bin`/`/usr/local/bin`). See
+[the LSP README](https://github.com/ahoy-lang/ahoy-lsp#build-and-install).
+A release binary is available from the
+[ahoy-lsp releases](https://github.com/ahoy-lang/ahoy-lsp/releases).
 
-Quick install (symlink, never a copy):
 ```bash
-cd ../ahoy-lsp
-make install
+# from a checkout of ahoy-lang/ahoy-lsp
+go build -o ~/.local/bin/ahoy-lsp .
+ahoy-lsp --version
 ```
 
-This installs `~/.local/bin/ahoy-lsp` as a symlink to the repository binary,
-so later builds update the same command automatically.
+### Install the extension
 
-### Installing the Extension
-
-#### Option 1: From VSIX (Recommended)
+From a packaged VSIX:
 
 ```bash
 code --install-extension ahoy-lang-0.1.0.vsix
 ```
 
-#### Option 2: From Source
-
-1. Clone and build:
-   ```bash
-   cd vscode-ahoy
-   npm install
-   npm run compile
-   npm run package
-   ```
-
-2. Install:
-   ```bash
-   code --install-extension ahoy-lang-0.1.0.vsix
-   ```
-
-3. Restart VS Code
-
-## Quick Start
-
-1. Open any `.ahoy` file
-2. Syntax highlighting activates automatically
-3. LSP features activate if `ahoy-lsp` is installed
-4. Check status: View → Output → "Ahoy Language Server"
-
-## Testing the LSP
-
-Run the test script to validate your setup:
+From source:
 
 ```bash
-./test_lsp.sh
+cd vscode-ahoy
+npm install
+npm run compile
+npm run package
+code --install-extension ahoy-lang-0.1.0.vsix
 ```
 
-This will:
-- Verify `ahoy-lsp` is installed
-- Build and install the extension
-- Create test files with various features
-- Open VS Code with the test workspace
+Restart VS Code after installing or upgrading either the extension or the
+language server.
 
-### Manual Testing
+## Quick start
 
-Create a test file `test.ahoy`:
+1. Open any `.ahoy` file; syntax highlighting activates automatically.
+2. Install `ahoy-lsp` to enable diagnostics and editor features.
+3. Check `View → Output → "Ahoy Language Server"` for server logs.
+4. Use **Ahoy: Restart Ahoy Language Server** from the command palette after
+   replacing the server binary.
+
+## Example Ahoy code
 
 ```ahoy
--- Test LSP features
+? Functions, types and defaults
+@ greet |name:string, greeting:string="Hello"| string do
+    return f"{greeting} {name}"
+$
 
-function add(a, b)
-    return a + b
-end
+struct Player:
+    name: string
+    health: int = 100
+$
 
-function greet(name)
-    print("Hello, " .. name)
-end
+@ main || do
+    p: Player{name: "Ada"}
+    print(greet(p.name))
 
-local result = add(5, 10)
-greet("World")
+    total: 0
+    loop i:1 to 10 do
+        total = total + i
+    $
+    print("total", total)
+
+    if total > 40 then
+        print("done")
+    else
+        print("unexpected")
+    $
+$
 ```
 
-Try these features:
-- **Diagnostics**: Add a syntax error and see red squiggles
-- **Go to Definition**: Ctrl+Click on `add` in the last lines
-- **Hover**: Hover over `function`, `add`, or `result`
-- **Completion**: Type `fun` and press Ctrl+Space
-- **Symbols**: Press Ctrl+Shift+O to see outline
-- **Problems**: Press Ctrl+Shift+M to see all diagnostics
+Other current forms worth knowing:
 
-## Example Ahoy Code
-
-### Functions
 ```ahoy
-function fibonacci(n)
-    if n <= 1 then do
-        return n
-    end
-    return fibonacci(n - 1) + fibonacci(n - 2)
-end
+? Constants and grouped constants
+MAX::int = 100
+(A, B = 2)::int = 1
 
-function factorial(n)
-    if n <= 1 then do
-        return 1
-    end
-    return n * factorial(n - 1)
-end
-```
+? Arrays, dictionaries and methods
+numbers: [1, 2, 3]
+scores: {"ada": 10, "grace": 20}
+@ Player.heal |amount:int| void do
+    health = health + amount
+$
 
-### Variables and Tables
-```ahoy
-local count = 0
-local message = "Hello, Ahoy!"
-local numbers = {1, 2, 3, 4, 5}
-
-local person = {
-    name = "Alice",
-    age = 30,
-    city = "Wonderland"
-}
-```
-
-### Control Flow
-```ahoy
-if score > 90 then do
-    print("Excellent!")
-elseif score > 80 then do
-    print("Great!")
-else
-    print("Keep trying!")
-end
-```
-
-### Loops
-```ahoy
--- For loop
-for i = 1, 10, 1 do
-    print("Iteration: " .. i)
-end
-
--- While loop
-while count < 100 do
-    count = count + 1
-end
+? Compile-time conditional
+#if DEBUG then
+    print("debug")
+$
 ```
 
 ## Configuration
 
-The extension currently uses default settings. Future versions will support:
-- Custom path to `ahoy-lsp` binary
-- LSP logging level
-- Linting strictness
-- Formatting preferences
+The extension currently looks for `ahoy-lsp` in `PATH`, `~/.local/bin`, and
+`/usr/local/bin`. It has no extension-specific settings yet. The server
+honours `AHOY_LSP_DEBUG` for verbose logging.
 
 ## Troubleshooting
 
-### LSP Not Starting
+### The language server does not start
 
-1. **Check Output Panel**: View → Output → "Ahoy Language Server"
-2. **Verify Installation**: Run `which ahoy-lsp` in terminal
-3. **Restart Extension Host**: Ctrl+Shift+P → "Restart Extension Host"
-4. **Check Developer Console**: Help → Toggle Developer Tools
+1. Open `View → Output → "Ahoy Language Server"`.
+2. Run `which ahoy-lsp` (or `ahoy-lsp --version`) in a terminal.
+3. Put the binary on `PATH` or in `~/.local/bin`.
+4. Run **Ahoy: Restart Ahoy Language Server**.
 
-### Extension Not Activating
+### Diagnostics or completion are missing
 
-1. Verify `.ahoy` file extension is recognized
-2. Check language mode in bottom-right corner (should show "Ahoy")
-3. Reinstall extension: `code --install-extension ahoy-lang-0.1.0.vsix --force`
+- Confirm the file language mode is **Ahoy** (bottom-right status bar).
+- Ensure the file has a supported extension (`.ahoy`).
+- Check that the installed `ahoy-lsp` is recent enough for the current syntax;
+  rebuild from `ahoy-lang/ahoy-lsp` if in doubt.
 
-### Features Not Working
+### Syntax highlighting looks stale
 
-- **Go to Definition**: Requires valid syntax and symbol table
-- **Hover**: Works on keywords, functions, and variables
-- **Completion**: Available for keywords and operators
-- **Cross-file**: Not yet supported (single-file analysis only)
-
-See [LSP_SETUP.md](./LSP_SETUP.md) for detailed troubleshooting.
+Reload the window (`Developer: Reload Window`) and confirm the extension is
+enabled. Grammar changes ship in a new VSIX; reinstall with `--force` if
+needed.
 
 ## Development
 
-### Building from Source
-
 ```bash
-# Install dependencies
 npm install
-
-# Compile TypeScript
-npm run compile
-
-# Watch mode for development
-npm run watch
-
-# Package extension
-npm run package
+npm run compile       # TypeScript -> out/
+npm run watch         # incremental compile
+npm run package       # ahoy-lang-0.1.0.vsix
 ```
 
-### Testing in Development Mode
+Press `F5` in VS Code to launch an Extension Development Host, then open a
+`.ahoy` file. The test scripts `test_lsp.sh`, `verify_extension.sh` and
+`test_lsp_protocol.js` exercise the server connection and syntax fixture.
 
-1. Open `vscode-ahoy` folder in VS Code
-2. Press F5 to launch Extension Development Host
-3. In the new window, open a `.ahoy` file
-4. Test LSP features and check console for logs
+The extension's source entry point is `src/extension.ts`; the TextMate grammar
+is `syntaxes/ahoy.tmLanguage.json`, and tree-sitter-style queries live in
+`queries/` for editors that consume them.
 
-### Updating the LSP Server
+## Current limitations
 
-After changes to `../ahoy-lsp`:
+- The server path is resolved from a fixed search list; there is no setting
+  for a custom binary path yet.
+- Some features depend on the installed server version; the extension does
+  not pin or bundle a server build.
+- Debugging (DAP) and REPL integration are not implemented in this extension.
 
-```bash
-cd ../ahoy-lsp
-make install
-ahoy-lsp --version
-```
+## Release notes
 
-The installed command is a symlink, so rebuilding updates it automatically.
-Restart the VS Code extension host to pick up the new binary process.
+### 0.1.0
 
-## Known Limitations
+- Syntax highlighting and language configuration for current Ahoy syntax
+- LSP integration: diagnostics, completion, hover, definition, symbols, code
+  actions, formatting, references, rename, semantic tokens and call hierarchy
+  (feature availability follows the installed `ahoy-lsp`)
+- Restart command and output channel for server diagnostics
 
-- Column positions may be approximate for some AST nodes
-- Cross-file symbol resolution not yet implemented
-- Semantic tokens currently disabled
-- Large files (>1000 lines) may have slower response times
+## Links
 
-## Roadmap
-
-### Current (v0.1.0)
-- [x] Syntax highlighting
-- [x] Language configuration
-- [x] LSP integration
-- [x] Diagnostics
-- [x] Go to definition
-- [x] Hover information
-- [x] Code completion
-- [x] Document symbols
-- [x] Code actions
-
-### Planned (v0.2.0)
-- [ ] Precise column tracking in parser
-- [ ] Find all references
-- [ ] Rename refactoring
-- [ ] Semantic token highlighting
-- [ ] Workspace symbols
-- [ ] Cross-file analysis
-
-### Future
-- [ ] Code formatting
-- [ ] Snippet library
-- [ ] Signature help
-- [ ] Debugging support
-- [ ] REPL integration
-- [ ] Configurable linting rules
-
-## Documentation
-
-- [LSP Setup Guide](./LSP_SETUP.md) - Detailed installation and configuration
-- [Development Guide](./DEVELOPMENT.md) - Contributing and development setup
-- [Testing Guide](./test_lsp.sh) - Automated testing script
-
-## Contributing
-
-Contributions are welcome! Please:
-1. Check existing issues or create a new one
-2. Fork the repository
-3. Make your changes with tests
-4. Submit a pull request
-
-## Support
-
-- **Issues**: [GitHub Issues](https://github.com/yourusername/ahoy-lang/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/ahoy-lang/discussions)
-- **Documentation**: [Ahoy Language Docs](https://github.com/yourusername/ahoy-lang/docs)
+- [Ahoy compiler](https://github.com/ahoy-lang/ahoy)
+- [Ahoy LSP](https://github.com/ahoy-lang/ahoy-lsp)
+- [tree-sitter-ahoy](https://github.com/ahoy-lang/tree-sitter-ahoy)
+- [Zed extension](https://github.com/ahoy-lang/zed-ahoy)
 
 ## License
 
-MIT License - See [LICENSE](./LICENSE) file for details
-
-## Acknowledgments
-
-- Built with [vscode-languageclient](https://www.npmjs.com/package/vscode-languageclient)
-- LSP implementation using [go.lsp.dev](https://pkg.go.dev/go.lsp.dev)
-- Inspired by the Language Server Protocol specification
-
-## Release Notes
-
-### 0.1.0 - Initial LSP Release
-
-**New Features:**
-- Complete LSP integration with ahoy-lsp server
-- Real-time syntax error diagnostics
-- Go to definition for functions and variables
-- Hover information with type details
-- Context-aware autocompletion
-- Document symbol outline
-- Code actions and quick fixes
-- Enhanced syntax highlighting
-
-**Improvements:**
-- Updated language configuration
-- Better bracket matching
-- Improved comment handling
-
-**Known Issues:**
-- Column positions may be approximate
-- Cross-file features not yet available
-- Semantic tokens temporarily disabled
-
----
-
-Happy coding with Ahoy! 🚀⚓
+MIT. See [LICENSE](./LICENSE).

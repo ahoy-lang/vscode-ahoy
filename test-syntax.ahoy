@@ -6,6 +6,7 @@
 PI :: 3.14159
 MAX_SIZE :: 100
 DEBUG :: true
+(HEART_ICON_SIZE = 32, ARROW_ICON_SIZE = 40, HEART_ICON_SIZE_HAND, ARROW_ICON_SIZE_HAND)::int = 16
 
 loop i:0 to 5 do
 	print(f"Final Count {i}\n")

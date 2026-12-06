@@ -6,7 +6,7 @@
 	"publisher": "ahoy-lang",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/yourusername/ahoy-lang"
+		"url": "https://github.com/ahoy-lang/vscode-ahoy"
 	},
 	"license": "MIT",
 	"engines": {
