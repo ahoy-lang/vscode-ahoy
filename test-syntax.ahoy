@@ -10,7 +10,7 @@ DEBUG :: true
 
 loop i:0 to 5 do
 	print(f"Final Count {i}\n")
-	loop i do
+	loop i:0 while true do
 		print(f"Final Count {i}\n")
 		halt
 	$
